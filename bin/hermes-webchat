@@ -23,7 +23,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-VERSION = "2.1.0"
+VERSION = "2.2.0"
 UNIT_NAME = "zoth-webchat.service"
 DEFAULT_PORT = 8178
 

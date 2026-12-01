@@ -1,4 +1,4 @@
-# Hermes WebChat (`Zoth Console` v2.1.0)
+# Hermes WebChat (`Zoth Console` v2.2.0)
 
 Private tailnet-only web console for invoking the local Hermes Agent CLI (`hermes --continue <session> -z "<prompt>"`) with fail-closed bearer authentication, real-time Server-Sent Events (SSE) streaming, and dual Light / Dark themes.
 
@@ -60,7 +60,7 @@ hermes-webchat token-init      # Creates 0700 dir & 0600 32-byte token (never ov
 ## Systemd Deployment & Token Rotation (`0600`)
 ZothOS ships a `%h`-portable hardened user unit at `/etc/systemd/user/zoth-webchat.service` (`UMask=0077`, `NoNewPrivileges=yes`, `PrivateTmp=yes`, `MemoryHigh=256M`, `MemoryMax=512M`, `CPUQuota=100%`, `SyslogIdentifier=zoth-webchat`).
 
-To rotate the bearer token without restarting `zoth-webchat.service` (`server.py` v2.1.0 hot-reloads on `mtime` change):
+To rotate the bearer token without restarting `zoth-webchat.service` (`server.py` v2.2.0 hot-reloads on `mtime` change):
 ```bash
 hermes-webchat token-init --force
 ```

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Zoth Hermes Web Console (v2.1.0)
+Zoth Hermes Web Console (v2.2.0)
 ================================
 Tailnet-only chat console for the Hermes Agent CLI on this workstation.
 
@@ -34,7 +34,7 @@ import urllib.parse
 import uuid
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-VERSION = "2.1.0"
+VERSION = "2.2.0"
 HOME = os.path.expanduser("~")
 HERMES_HOME = os.environ.get("HERMES_HOME") or os.path.join(HOME, ".hermes")
 HERMES_BIN = os.environ.get(

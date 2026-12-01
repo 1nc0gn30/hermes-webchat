@@ -658,8 +658,37 @@ $("#chips").addEventListener("click", async function(ev){
     state.messages = [];
     addSystem("view cleared (server log intact)");
     refresh();
+  } else if(act === "copylink"){
+    copyPromptLink(b);
   }
 });
+
+/* ---------- shareable prompt links (?prompt=) — one-shot prefill, never auto-sends ---------- */
+var __promptLinkConsumed = false;
+
+function applyPromptFromURL(){
+  if(__promptLinkConsumed) return;
+  __promptLinkConsumed = true;
+  var q = null;
+  try{ q = new URLSearchParams(window.location.search).get("prompt"); }catch(e){ return; }
+  if(q === null || q === "") return;
+  input.value = q.slice(0, 2000);
+  autosize();
+  count.textContent = String(input.value.length);
+}
+
+function copyPromptLink(btn){
+  var q = new URLSearchParams();
+  var cur = (input.value || "").trim().slice(0, 2000);
+  if(cur) q.set("prompt", cur);
+  var url = window.location.origin + window.location.pathname + (cur ? "?" + q.toString() : "");
+  var done = function(){
+    var orig = btn.textContent;
+    btn.textContent = "✓ link copied";
+    setTimeout(function(){ btn.textContent = orig; }, 1600);
+  };
+  copyText(url).then(done).catch(function(){ addSystem("clipboard unavailable"); });
+}
 
 /* ---------- scroll ---------- */
 window.addEventListener("scroll", function(){
@@ -700,6 +729,7 @@ async function boot(){
     }
   }catch(e){ emptyState(st); }
   input.value = PREF.get("draft", "");
+  applyPromptFromURL();
   autosize();
   count.textContent = String(input.value.length);
   scrollDown();

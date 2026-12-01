@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Isolated automated security & functional test suite for hermes-webchat v2.1.0.
+"""Isolated automated security & functional test suite for hermes-webchat v2.2.0.
 
 Runs exclusively on ephemeral loopback ports (127.0.0.1:<free-port>) with
 temporary token files, temporary history directories, and a mock hermes binary.
@@ -392,7 +392,7 @@ def test_cli_status_json_zero_home_leaks_and_token_init(tmp_path: Path):
     assert not re.search(r"/home/[a-zA-Z0-9._-]+", res.stdout), f"Literal /home/ leaked in CLI output: {res.stdout}"
     data = json.loads(res.stdout)
     assert data["service"] == "hermes-webchat"
-    assert data["version"] == "2.1.0"
+    assert data["version"] == "2.2.0"
 
     # token-init in isolated temp file creates 0600 file in 0700 dir without printing secret
     tok_target = tmp_path / "cfg" / "token"
